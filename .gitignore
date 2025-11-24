@@ -1,0 +1,58 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+backend.log
+frontend.log
+app.log
+startup.log
+
+# Database files
+data/
+*.db
+*.mv.db
+*.trace.db
+*.lock.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.env
+
+# Application
+application-local.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Documentation files (keep only main README.md and QUICK_START_DATA.md)
+*.md
+!README.md
+!QUICK_START_DATA.md
+frontend/README.md
+

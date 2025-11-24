@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-building"></i>
+                    <h1>Vendor Management System</h1>
+                    <p>Sign in to continue</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    <div id="loginError" class="error-message"></div>
+                </form>
+                <div class="login-footer">
+                    <p>Default: <strong>superadmin</strong> / <strong>admin123</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="appPage" class="page">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-building"></i>
+                <h2>Vendor System</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="vendors">
+                    <i class="fas fa-sitemap"></i> Vendors
+                </a>
+                <a href="#" class="nav-item" data-page="vehicles">
+                    <i class="fas fa-car"></i> Vehicles
+                </a>
+                <a href="#" class="nav-item" data-page="drivers">
+                    <i class="fas fa-user-tie"></i> Drivers
+                </a>
+                <a href="#" class="nav-item" data-page="documents">
+                    <i class="fas fa-file-alt"></i> Documents
+                </a>
+                <a href="#" class="nav-item" data-page="delegations">
+                    <i class="fas fa-handshake"></i> Delegations
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="currentUser">User</span>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="top-bar-actions">
+                    <span class="badge badge-success" id="connectionStatus">
+                        <i class="fas fa-circle"></i> Connected
+                    </span>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="content-page active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalVendors">-</h3>
+                            <p>Total Vendors</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalVehicles">-</h3>
+                            <p>Total Vehicles</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalDrivers">-</h3>
+                            <p>Total Drivers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="nonCompliant">-</h3>
+                            <p>Non-Compliant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-sections">
+                    <div class="section-card">
+                        <h3><i class="fas fa-list"></i> Non-Compliant Vehicles</h3>
+                        <div id="nonCompliantVehicles" class="list-container"></div>
+                    </div>
+                    <div class="section-card">
+                        <h3><i class="fas fa-list"></i> Non-Compliant Drivers</h3>
+                        <div id="nonCompliantDrivers" class="list-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vendors Page -->
+            <div id="vendorsPage" class="content-page">
+                <div class="page-header">
+                    <button class="btn btn-secondary" onclick="loadVendors()" title="Refresh vendors list">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-primary" onclick="showVendorModal()">
+                        <i class="fas fa-plus"></i> Add Vendor
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Parent</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendorsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Vehicles Page -->
+            <div id="vehiclesPage" class="content-page">
+                <div class="page-header">
+                    <button class="btn btn-secondary" onclick="loadVehicles()" title="Refresh vehicles list">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-primary" onclick="showVehicleModal()">
+                        <i class="fas fa-plus"></i> Add Vehicle
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Registration</th>
+                                <th>Model</th>
+                                <th>Capacity</th>
+                                <th>Fuel Type</th>
+                                <th>Status</th>
+                                <th>Compliant</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehiclesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Drivers Page -->
+            <div id="driversPage" class="content-page">
+                <div class="page-header">
+                    <select id="vendorFilterDrivers" class="form-control">
+                        <option value="">All Vendors</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="loadDrivers()" title="Refresh drivers list">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-primary" onclick="showDriverModal()">
+                        <i class="fas fa-plus"></i> Add Driver
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>License</th>
+                                <th>Contact</th>
+                                <th>Vehicle</th>
+                                <th>Status</th>
+                                <th>Compliant</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driversTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Documents Page -->
+            <div id="documentsPage" class="content-page">
+                <div class="page-header">
+                    <button class="btn btn-primary" onclick="showDocumentModal()">
+                        <i class="fas fa-plus"></i> Upload Document
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>File Name</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Entity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Delegations Page -->
+            <div id="delegationsPage" class="content-page">
+                <div class="page-header">
+                    <button class="btn btn-secondary" onclick="loadDelegations()" title="Refresh delegations list">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-primary" onclick="showDelegationModal()">
+                        <i class="fas fa-plus"></i> Create Delegation
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Super Vendor</th>
+                                <th>Delegated Vendor</th>
+                                <th>Scopes</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="delegationsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modalTitle">Modal Title</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
